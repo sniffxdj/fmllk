@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞利猫 · 圣诞特惠 | 大流量随身WiFi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #ff6b6b, #ffa500);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1s ease-out;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .price-box {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 25px 0;
+      font-size: 1.4rem;
+    }
+
+    .price-item {
+      margin: 12px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff4757;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:hover {
+      background: #ff2e43;
+      transform: translateY(-3px);
+    }
+
+    .countdown {
+      margin-top: 20px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .price-box {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">飞利猫官方 · 圣诞特惠</div>
+    <h1>大流量随身WiFi<br />超值优惠限时抢！</h1>
+
+    <div class="price-box">
+      <div class="price-item">🔥 <span class="highlight">9元/月</span> 享1500G高速流量</div>
+      <div class="price-item">🎁 <span class="highlight">98元/年</span> 畅用1500G全年无忧</div>
+    </div>
+
+    <a href="https://h5.feilimao.cn/#/index/158986a15d45f977/1" class="btn" id="redirectBtn">
+      立即抢购 →
+    </a>
+
+    <div class="countdown">页面将在 <span id="counter">5</span> 秒后自动跳转...</div>
+  </div>
+
+  <script>
+    // 自动跳转逻辑
+    let seconds = 5;
+    const counterEl = document.getElementById('counter');
+    const redirectUrl = "https://h5.feilimao.cn/#/index/158986a15d45f977/1";
+
+    const countdown = setInterval(() => {
+      seconds--;
+      counterEl.textContent = seconds;
+      if (seconds <= 0) {
+        clearInterval(countdown);
+        window.location.href = redirectUrl;
+      }
+    }, 1000);
+
+    // 点击按钮立即跳转
+    document.getElementById('redirectBtn').addEventListener('click', () => {
+      window.location.href = redirectUrl;
+    });
+  </script>
+</body>
+</html>
